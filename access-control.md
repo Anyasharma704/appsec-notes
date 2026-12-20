@@ -20,7 +20,8 @@
   /dashboard, /backup), Burp site map.
 
 
-## User ID controlled by request parameter (Day 18)
+
+  ## User ID controlled by request parameter (Day 18)
 - Logged in as wiener; my account URL had id=wiener in it.
 - I changed the id to carlos myself and saw carlos's account page,
   including his API key. Lab solved without being told the steps.
@@ -32,3 +33,10 @@
 - Fix in code: never take the user identity from the request. Get
   the user from the session cookie, and on every request check that
   the requested object belongs to that user before showing it.
+  2FA does not fix this — it only proves who logged in, it does
+  not check ownership afterwards.
+- AI dose: LLM sensitive information disclosure is similar to IDOR
+  because another user's sensitive data leaks to someone who should
+  not see it. It is different because the chatbot can leak without
+  being asked for a specific person, from mixed context or RAG data
+  without per-user access control, and the leak is unpredictable.
