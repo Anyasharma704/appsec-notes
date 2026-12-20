@@ -18,3 +18,17 @@
 - Recon checklist for every new site: /robots.txt, /sitemap.xml,
   view page source, JavaScript files, common paths (/admin,
   /dashboard, /backup), Burp site map.
+
+
+## User ID controlled by request parameter (Day 18)
+- Logged in as wiener; my account URL had id=wiener in it.
+- I changed the id to carlos myself and saw carlos's account page,
+  including his API key. Lab solved without being told the steps.
+- This is horizontal privilege escalation / IDOR: same level user,
+  someone else's data.
+- What the server trusted wrong: it trusted the id parameter I sent
+  and showed that user's account without checking whether the
+  account belonged to my session.
+- Fix in code: never take the user identity from the request. Get
+  the user from the session cookie, and on every request check that
+  the requested object belongs to that user before showing it.
