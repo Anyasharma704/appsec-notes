@@ -30,3 +30,23 @@
 - Fix: parameterised queries (Day 25 hands-on) — input sent as
   data only, never as part of the query structure.
   
+## Day 24 — SQL injection: UNION attacks
+- UNION sticks a second SELECT query's results onto the first
+  query's results, so data from other tables appears on the page.
+- Two rules: same number of columns, compatible data types.
+- Counting columns, NULL method: ' UNION SELECT NULL-- then add
+  NULLs until the error disappears. NULL is an empty value that
+  fits every type, so only a wrong count errors. The number of
+  NULLs that works = the number of columns.
+- ORDER BY method also counts: ' ORDER BY 1--, 2--, 3-- until
+  error; first error means you passed the real column count.
+- Syntax: ' closes the expected text so input becomes SQL,
+  UNION attaches a second query, SELECT fetches, NULL,NULL are
+  the empty compartments, -- comments out the rest.
+- Retrieving data: ' UNION SELECT username, password FROM users--
+  (padded with NULL if more columns) showed usernames and
+  passwords on the product page. Logged in as administrator.
+- If only one text column: concatenate, e.g.
+  username || '~' || password gives administrator~password.
+- Fix: parameterised queries — input as data only, never query
+  structure. Same fix as Days 22-23.
