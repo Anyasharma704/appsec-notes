@@ -50,3 +50,20 @@
   username || '~' || password gives administrator~password.
 - Fix: parameterised queries — input as data only, never query
   structure. Same fix as Days 22-23.
+
+  ## Day 25 — Fix it: parameterised queries
+- Vulnerable: f-string glues input into the SQL text before the
+  database sees it, so input can become instructions
+  (' OR 1=1-- returned even unreleased rows).
+- Safe: ? placeholder in fixed SQL, value passed separately as a
+  tuple (category,). Question shape locks first; input is only
+  ever data, never query structure.
+- Tested in Python/SQLite: safe("Gifts") -> [('Bear',)];
+  safe("' OR 1=1--") -> [].
+- What the server trusted wrong (Days 22-24): it glued user input
+  into the query, so data became instructions.
+- Fix in code: parameterised queries — ? plus tuple.
+- Blocklists are weaker: they break legit input like Kids' Toys
+  and attackers can write attacks many ways; parameterisation
+  removes the whole class of bug.
+  
