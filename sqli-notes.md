@@ -17,4 +17,16 @@
 - Fix in code (Day 25 will do this hands-on): parameterised
   queries — the query structure is fixed, user input is sent
   separately as data and can never become instructions.
+  ## Day 23 — SQL injection: login bypass
+- Login query: SELECT * FROM users WHERE username = 'wiener'
+  AND password = 'peter'. Both must match to log in.
+- I typed administrator'-- as the username and anything as the
+  password. The ' closed the username text and -- commented out
+  AND password = 'x', so the password was never checked.
+- Logged in as administrator without knowing the password.
+- Same bug as Day 22: user input glued into the query becomes
+  instructions. Yesterday it hid a product filter; today it hid
+  the password check.
+- Fix: parameterised queries (Day 25 hands-on) — input sent as
+  data only, never as part of the query structure.
   
